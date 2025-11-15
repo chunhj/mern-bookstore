@@ -1,14 +1,19 @@
 import { useEffect, useState } from "react";
 import Login from "./Login";
+import Logout from "./Logout";
+import { useAuth } from "../context/AuthProvider";
 
 // component 정의: Navbar() 사용: App.jsx >
 // React Hook: 1. 함수형 컴포넌트 상태:useState(), 생명주기(useEffect)
 
 function Navbar() {
+  const { authUser, setAuthUser } = useAuth();
+
   const [theme, setTheme] = useState(
     localStorage.getItem("theme") ? localStorage.getItem("theme") : "light"
   );
   const element = document.documentElement;
+  // 렌더링될 때 실행
   useEffect(() => {
     if (theme === "dark") {
       element.classList.add("dark");
@@ -170,17 +175,21 @@ function Navbar() {
             </label>
 
             {/* Right */}
-            <div className="">
-              <a
-                className="bg-black text-white px-3 py-2 rounded-md hover:bg-slate-800 duration-300 cursor-pointer"
-                onClick={() =>
-                  document.getElementById("my_modal_3").showModal()
-                }
-              >
-                Login
-              </a>
-              <Login />
-            </div>
+            {authUser ? (
+              <Logout />
+            ) : (
+              <div className="">
+                <a
+                  className="bg-black text-white px-3 py-2 rounded-md hover:bg-slate-800 duration-300 cursor-pointer"
+                  onClick={() =>
+                    document.getElementById("my_modal_3").showModal()
+                  }
+                >
+                  Login
+                </a>
+                <Login />
+              </div>
+            )}
           </div>
         </div>
       </div>

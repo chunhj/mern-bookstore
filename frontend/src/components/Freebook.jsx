@@ -1,12 +1,28 @@
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
-
 import list from "../assets/list.json";
 import Cards from "./Cards";
-
+import { useEffect, useState } from "react";
+import axios from "axios";
 function Freebook() {
-  const filterData = list.filter((data) => data.category === "Free");
+  const [book, setBook] = useState([]);
+  useEffect(() => {
+    const getBook = async () => {
+      try {
+        const res = await axios.get("http://localhost:4001/book");
+        const data = res.data.filter((data) => data.category === "Free");
+        console.log(data);
+        setBook(data);
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    getBook();
+  }, []);
+
+  // const filterData = list.filter((data) => data.category === "Free");
+
   var settings = {
     dots: true,
     infinite: false,
@@ -57,7 +73,7 @@ function Freebook() {
         </div>
         <div className="container">
           <Slider {...settings}>
-            {filterData.map((item) => (
+            {book.map((item) => (
               // 각 데이터를 <Card /> 컴포넌트에 전달
               // props를 이용해 부모 → 자식 데이터를 전달하는 React의 메커니즘
               <Cards item={item} key={item.id} />

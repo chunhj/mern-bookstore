@@ -1,8 +1,9 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import Course from "./Course";
 //import Signup from "./Signup";
 import { useForm } from "react-hook-form";
+import axios from "axios";
+import toast from "react-hot-toast";
 
 function Login() {
   const {
@@ -11,7 +12,36 @@ function Login() {
     formState: { errors },
   } = useForm();
 
-  const onSubmit = (data) => console.log(data);
+  const onSubmit = async (data) => {
+    const userInfo = {
+      // Hook Form에서 받은 폼 값 - data
+      email: data.email,
+      password: data.password,
+    };
+    // 서버로 JSON 객체 전송
+    await axios
+      .post("http://localhost:4001/users/login", userInfo)
+      .then((res) => {
+        console.log(res.data);
+        if (res.data) {
+          toast.success("Loggedin Successfully");
+          document.getElementById("my_modal_3").close();
+          setTimeout(() => {
+            window.location.reload();
+            /* localStorage에 유저 정보 저장 - 페이지 이동해도 로그인 유지 위함
+            localStorage는 문자열만 저장 가능. 객체 형태를 문자(JSON 형태)로 변환 */
+            localStorage.setItem("Users", JSON.stringify(res.data.user));
+          }, 1000);
+        }
+      })
+      .catch((err) => {
+        if (err.response) {
+          console.log(err);
+          toast.error("Error: " + err.response.data.message);
+          setTimeout(() => {}, 2000);
+        }
+      });
+  };
 
   return (
     <div>
@@ -22,6 +52,7 @@ function Login() {
             <Link
               to="/"
               className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
+              onClick={() => document.getElementById("my_modal_3").close()}
             >
               ✕
             </Link>
