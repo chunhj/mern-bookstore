@@ -1,70 +1,165 @@
-# Getting Started with Create React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# 📚 My Bookstore App (MERN Project)
+React + Node.js + Express + MongoDB 기반 온라인 서점 웹 애플리케이션입니다. 로그인/회원가입, 도서 카드 UI, 베너, 로그인 사용자 유료 도서 페이지, 비로그인 사용자 무료 도서 조회 등을 포함한 기본적인 풀스택 구조를 갖추고 있습니다.
 
-## Available Scripts
+## 프로젝트 소개
+React를 사용해 UI 컴포넌트를 구성했으며, 인증 상태 관리를 위해 Context API를 사용했습니다.
+사용자는 계정을 생성/로그인할 수 있습니다. 온라인 도서 조회 기능을 제공하며 로그인 여부에 따라 보호된 페이지에 접근할 수 있습니다. 또한 페이지를 이동하더라도 로그인 상태가 유지되도록 설계했습니다.
 
-In the project directory, you can run:
+---
+## 🛠 Tech Stack
 
-### `npm start`
+**Frontend**  
+- React  
+- React Router  
+- TailwindCSS / DaisyUI
+- Authentication
+  - JWT localstorage 기반 인증 이용한 로그인 / 회원가입
 
+**Backend**  
+- Node.js  
+- Express.js  
+- REST API
+
+**Database**  
+- MongoDB (Mongoose 사용)  
+
+---
+
+## 주요 기능 (Features)
+
+- 🔐 **사용자 회원가입 및 로그인** (JWT 인증)  
+- 📖 **도서 조회**: 비회원 무료 도서 리스트 + 회원 유료 도서 리스트(보호 페이지 접근 가능)
+- 📚 책 카드 UI
+  - 재사용 가능한 컴포넌트 구조
+- 💻 반응형 UI
+- 🔄 프론트 ↔ 백엔드 통신
+
+---
+
+## 📂 프로젝트 구조
+# React frontend
+```
+frontend
+├── 📂 src
+│   ├── 📂 components
+│   │   ├── Banner.jsx
+│   │   ├── Cards.jsx
+│   │   ├── Footer.jsx
+│   │   ├── Freebook.jsx
+│   │   ├── Login.jsx
+│   │   ├── Logout.jsx
+│   │   ├── Navbar.jsx
+│   │   └── Signup.jsx
+│   │
+│   ├── 📂 context
+│   │   └── AuthProvider.jsx
+│   │
+│   └── 📂 Home
+│       └── Home.jsx
+```    
+# React Backend Node.js Server
+```
+backend
+├── 📂 controller
+│   ├── book.controller.js
+│   └── user.controller.js
+│
+├── 📂 model
+│   ├── book.model.js
+│   └── user.model.js
+│
+├── 📂 route
+│   ├── book.route.js
+│   └── user.route.js
+│
+└── index.js
+```
+
+---
+
+## 🔧 API 명세
+
+### 🔸 POST /signup
+
+**요청**
+
+```json
+{
+  "fullname": "test kim",
+  "email": "test@example.com",
+  "password": "123456"
+}
+```
+
+**응답**
+
+```json
+{
+  "message": "User Created successfully",
+  "user": {
+    "_id": "72891",
+    "fullname": "test kim",
+    "email": "test@example.com"
+  }
+}
+```
+
+### 🔸 POST /login
+
+**요청**
+
+```json
+{
+  "email": "test@example.com",
+  "password": "123456"
+}
+```
+
+**응답**
+
+```json
+{
+  "message": "Login successful",
+  "user": {
+    "_id": "72891",
+    "fullname": "test kim",
+    "email": "test@example.com"
+  }
+}
+```
+
+---
+
+## 🖥 실행 방법
+
+### 1) 프로젝트 클론
+
+```
+git clone https://github.com/chunhj/my-bookstore-app.git
+```
+
+### 2) 패키지 설치
+
+```
+cd frontend
+npm install
+```
+
+### 3) 실행
+
+```bash
+npm run dev
+```
+
+### npm run dev
 Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Open [http://localhost:5173](http://localhost:5173) to view it in your browser.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+# 🌐 관련 정리 노션(Notion)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+https://adjoining-litter-48a.notion.site/StoreApp-2bbc8f83ae60804eb3d2e46fa6bb2584?pvs=74
 
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
