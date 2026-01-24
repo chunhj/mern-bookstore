@@ -1,34 +1,41 @@
+# test
 
 # 📚 My Bookstore App (MERN Project)
+
 React + Node.js + Express + MongoDB 기반 온라인 서점 웹 애플리케이션입니다. 로그인/회원가입, 도서 카드 UI, 베너, 로그인 사용자 유료 도서 페이지, 비로그인 사용자 무료 도서 조회 등을 포함한 기본적인 풀스택 구조를 갖추고 있습니다.
 
 ## 프로젝트 소개
+
 React를 사용해 UI 컴포넌트를 구성했으며, 인증 상태 관리를 위해 Context API를 사용했습니다.
 사용자는 계정을 생성/로그인할 수 있습니다. 온라인 도서 조회 기능을 제공하며 로그인 여부에 따라 보호된 페이지에 접근할 수 있습니다. 또한 페이지를 이동하더라도 로그인 상태가 유지되도록 설계했습니다.
 
 ---
+
 ## 🛠 Tech Stack
 
-**Frontend**  
-- React  
-- React Router  
+**Frontend**
+
+- React
+- React Router
 - TailwindCSS / DaisyUI
 - Authentication
   - JWT localstorage 기반 인증 이용한 로그인 / 회원가입
 
-**Backend**  
-- Node.js  
-- Express.js  
+**Backend**
+
+- Node.js
+- Express.js
 - REST API
 
-**Database**  
-- MongoDB (Mongoose 사용)  
+**Database**
+
+- MongoDB (Mongoose 사용)
 
 ---
 
 ## 주요 기능 (Features)
 
-- 🔐 **사용자 회원가입 및 로그인** (JWT 인증)  
+- 🔐 **사용자 회원가입 및 로그인** (JWT 인증)
 - 📖 **도서 조회**: 비회원 무료 도서 리스트 + 회원 유료 도서 리스트(보호 페이지 접근 가능)
 - 📚 책 카드 UI
   - 재사용 가능한 컴포넌트 구조
@@ -38,7 +45,9 @@ React를 사용해 UI 컴포넌트를 구성했으며, 인증 상태 관리를 �
 ---
 
 ## 📂 프로젝트 구조
+
 # React frontend
+
 ```
 frontend
 ├── 📂 src
@@ -57,8 +66,10 @@ frontend
 │   │
 │   └── 📂 Home
 │       └── Home.jsx
-```    
+```
+
 # React Backend Node.js Server
+
 ```
 backend
 ├── 📂 controller
@@ -153,6 +164,7 @@ npm run dev
 ```
 
 ### npm run dev
+
 Runs the app in the development mode.\
 Open [http://localhost:5173](http://localhost:5173) to view it in your browser.
 
