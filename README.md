@@ -1,6 +1,5 @@
 # 🌐 관련 정리 노션(Notion)
-
-https://adjoining-litter-48a.notion.site/StoreApp-2bbc8f83ae60804eb3d2e46fa6bb2584?pvs=74
+[Click here](https://adjoining-litter-48a.notion.site/Store-Web-App-2bbc8f83ae60804eb3d2e46fa6bb2584)
 
 ---
 
