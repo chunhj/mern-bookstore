@@ -1,3 +1,9 @@
+# 🌐 관련 정리 노션(Notion)
+
+https://adjoining-litter-48a.notion.site/StoreApp-2bbc8f83ae60804eb3d2e46fa6bb2584?pvs=74
+
+---
+
 # 📚 My Bookstore App (MERN Project)
 
 React + Node.js + Express + MongoDB 기반 온라인 서점 웹 애플리케이션입니다. 로그인/회원가입, 도서 카드 UI, 베너, 로그인 사용자 유료 도서 페이지, 비로그인 사용자 무료 도서 조회 등을 포함한 기본적인 풀스택 구조를 갖추고 있습니다.
@@ -168,8 +174,4 @@ Open [http://localhost:5173](http://localhost:5173) to view it in your browser.
 
 ---
 
-# 🌐 관련 정리 노션(Notion)
 
-https://adjoining-litter-48a.notion.site/StoreApp-2bbc8f83ae60804eb3d2e46fa6bb2584?pvs=74
-
----
