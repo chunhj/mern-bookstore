@@ -13,33 +13,22 @@ React를 사용해 UI 컴포넌트를 구성했으며, 인증 상태 관리를 �
 사용자는 계정을 생성/로그인할 수 있습니다. 온라인 도서 조회 기능을 제공하며 로그인 여부에 따라 보호된 페이지에 접근할 수 있습니다. 또한 페이지를 이동하더라도 로그인 상태가 유지되도록 설계했습니다.
 
 ---
-
-## 🛠 Tech Stack
-
-**Frontend**
-
-- React
-- React Router
-- TailwindCSS / DaisyUI
-- Authentication
-  - JWT localstorage 기반 인증 이용한 로그인 / 회원가입
-
-**Backend**
-
-- Node.js
-- Express.js
-- REST API
-
-**Database**
-
-- MongoDB (Mongoose 사용)
-
+ 
+## 🛠 기술 스택
+ 
+| 영역 | 기술 |
+|---|---|
+| Frontend | React 19, Vite, React Router, Tailwind CSS, DaisyUI, Axios, React Hook Form |
+| Backend | Node.js, Express 5, REST API |
+| Database | MongoDB (Mongoose) |
+ 
 ---
 
 ## 주요 기능 (Features)
 
-- 🔐 **사용자 회원가입 및 로그인** (JWT 인증)
-- 📖 **도서 조회**: 비회원 무료 도서 리스트 + 회원 유료 도서 리스트(보호 페이지 접근 가능)
+- 🔐 **사용자 회원가입 및 로그인** : 비밀번호는 bcrypt로 해시해 저장
+- 📖 **도서 조회**: 비로그인 사용자는 홈에서 무료 도서, 로그인 사용자는 `/course`에서 전체 도서 조회
+- 🔄 **로그인 상태 유지**: 로그인한 사용자 정보를 `localStorage`에 저장
 - 📚 책 카드 UI
   - 재사용 가능한 컴포넌트 구조
 - 💻 반응형 UI
@@ -106,7 +95,7 @@ backend
 }
 ```
 
-**응답**
+**응답 (201)**
 
 ```json
 {
@@ -130,7 +119,7 @@ backend
 }
 ```
 
-**응답**
+**응답 (200)**
 
 ```json
 {
